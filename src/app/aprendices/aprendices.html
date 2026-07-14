@@ -1,0 +1,53 @@
+<h2>Aprendices</h2>
+<form>
+  <input
+    type="text"
+    placeholder="Nombre"
+    [(ngModel)]="nuevoAprendiz.nombre"
+    name="nombre">
+  <br><br>
+  <input
+    type="text"
+    placeholder="Apellido"
+    [(ngModel)]="nuevoAprendiz.apellido"
+    name="apellido">
+  <br><br>
+  <input
+    type="text"
+    placeholder="Ficha"
+    [(ngModel)]="nuevoAprendiz.ficha"
+    name="ficha">
+  <br><br>
+  <input
+    type="email"
+    placeholder="Correo"
+    [(ngModel)]="nuevoAprendiz.correo"
+    name="correo">
+  <br><br>
+  <button
+    type="button"
+    (click)="guardarAprendiz()">
+    Guardar Aprendiz
+  </button>
+</form>
+<hr>
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Apellido</th>
+      <th>Ficha</th>
+      <th>Correo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let aprendiz of aprendices">
+      <td>{{ aprendiz.id }}</td>
+      <td>{{ aprendiz.nombre }}</td>
+      <td>{{ aprendiz.apellido }}</td>
+      <td>{{ aprendiz.ficha }}</td>
+      <td>{{ aprendiz.correo }}</td>
+    </tr>
+  </tbody>
+</table>

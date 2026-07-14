@@ -1,0 +1,171 @@
+<h2>Matrículas</h2>
+
+
+<form>
+
+
+  <select
+    [(ngModel)]="nuevaMatricula.aprendiz_id"
+    name="aprendiz">
+
+
+    <option value="">
+      Seleccione Aprendiz
+    </option>
+
+
+    <option
+      *ngFor="let aprendiz of aprendices"
+      [value]="aprendiz.id">
+
+
+      {{ aprendiz.nombre }}
+      {{ aprendiz.apellido }}
+
+
+    </option>
+
+
+  </select>
+
+
+  <br><br>
+
+
+
+  <select
+    [(ngModel)]="nuevaMatricula.curso_id"
+    name="curso">
+
+
+    <option value="">
+      Seleccione Curso
+    </option>
+
+
+    <option
+      *ngFor="let curso of cursos"
+      [value]="curso.id">
+
+
+      {{ curso.nombre }}
+
+
+    </option>
+
+
+  </select>
+
+
+  <br><br>
+
+
+
+  <input
+    type="date"
+    [(ngModel)]="nuevaMatricula.fecha_matricula"
+    name="fecha">
+
+
+  <br><br>
+
+
+
+  <input
+    type="text"
+    placeholder="Estado"
+    [(ngModel)]="nuevaMatricula.estado"
+    name="estado">
+
+
+  <br><br>
+
+
+
+  <button
+    type="button"
+    (click)="guardarMatricula()">
+
+    Guardar Matrícula
+
+  </button>
+
+
+</form>
+
+
+
+<hr>
+
+
+
+<h3>Lista de matrículas</h3>
+
+
+<table border="1">
+
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Aprendiz</th>
+<th>Curso</th>
+<th>Fecha</th>
+<th>Estado</th>
+
+</tr>
+
+</thead>
+
+
+
+<tbody>
+
+
+<tr *ngFor="let matricula of matriculas">
+
+
+<td>
+{{ matricula.id }}
+</td>
+
+
+<td>
+
+{{ matricula.aprendiz?.nombre }}
+
+{{ matricula.aprendiz?.apellido }}
+
+</td>
+
+
+<td>
+
+{{ matricula.curso?.nombre }}
+
+</td>
+
+
+<td>
+
+{{ matricula.fecha_matricula }}
+
+</td>
+
+
+<td>
+
+{{ matricula.estado }}
+
+</td>
+
+
+</tr>
+
+
+</tbody>
+
+
+</table>

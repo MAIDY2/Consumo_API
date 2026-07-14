@@ -1,0 +1,98 @@
+<h2>Instructores</h2>
+
+<form (ngSubmit)="guardarInstructor()">
+
+  <input 
+    type="text" 
+    placeholder="Nombre"
+    [(ngModel)]="nuevoInstructor.nombre"
+    name="nombre"
+    required
+  >
+
+  <br><br>
+
+  <input 
+    type="text" 
+    placeholder="Apellido"
+    [(ngModel)]="nuevoInstructor.apellido"
+    name="apellido"
+    required
+  >
+
+  <br><br>
+
+  <input 
+    type="email" 
+    placeholder="Correo"
+    [(ngModel)]="nuevoInstructor.correo"
+    name="correo"
+    required
+  >
+
+  <br><br>
+
+  <input 
+    type="text" 
+    placeholder="Especialidad"
+    [(ngModel)]="nuevoInstructor.especialidad"
+    name="especialidad"
+    required
+  >
+
+  <br><br>
+
+  <button type="submit">
+    Guardar
+  </button>
+
+</form>
+
+
+<hr>
+
+
+<h3>Lista de instructores</h3>
+
+<table border="1">
+
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Apellido</th>
+      <th>Correo</th>
+      <th>Especialidad</th>
+    </tr>
+  </thead>
+
+
+  <tbody>
+
+    <tr *ngFor="let instructor of instructores">
+
+      <td>
+        {{ instructor.id }}
+      </td>
+
+      <td>
+        {{ instructor.nombre }}
+      </td>
+
+      <td>
+        {{ instructor.apellido }}
+      </td>
+
+      <td>
+        {{ instructor.correo }}
+      </td>
+
+      <td>
+        {{ instructor.especialidad }}
+      </td>
+
+    </tr>
+
+  </tbody>
+
+</table>
